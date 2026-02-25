@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-soft-cream text-soft-ink antialiased font-sans;
+    min-height: 100vh;
+    background-color: #f8fafc;
+    background-image:
+      radial-gradient(ellipse 100% 60% at 50% -10%, rgb(241 245 249), transparent 60%),
+      radial-gradient(ellipse 80% 40% at 100% 0%, rgb(226 232 240 / 0.5), transparent 50%);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card bg-white border border-soft-stone/60 shadow-card;
+  }
+  .card-hover {
+    @apply card transition-all duration-200 hover:shadow-cardHover hover:border-soft-mist/40 hover:-translate-y-0.5;
+  }
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-input border border-soft-stone bg-white text-soft-ink placeholder:text-soft-mist
+      focus:outline-none focus:ring-2 focus:ring-soft-sage/30 focus:border-soft-sage transition-all duration-150;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-input bg-soft-sage text-white font-semibold text-sm
+      hover:bg-soft-sageDark focus:outline-none focus:ring-2 focus:ring-soft-sage focus:ring-offset-2 focus:ring-offset-white
+      transition-all duration-150 disabled:opacity-60 disabled:pointer-events-none;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-5 py-2.5 rounded-input border border-soft-stone bg-white text-soft-ink font-medium text-sm
+      hover:bg-soft-sand hover:border-soft-mist focus:outline-none focus:ring-2 focus:ring-soft-stone/50 transition-all duration-150;
+  }
+  .label-field {
+    @apply block text-sm font-semibold text-soft-ink mb-1.5 tracking-tight;
+  }
+  .page-title {
+    @apply text-2xl sm:text-3xl font-bold text-soft-ink tracking-tight;
+    letter-spacing: -0.02em;
+  }
+  .page-subtitle {
+    @apply text-soft-slate mt-1 text-base sm:text-lg leading-relaxed;
+  }
+}
+
+/* Impresión */
+@media print {
+  body {
+    background: #fff !important;
+    background-image: none !important;
+  }
+  main {
+    max-width: 100%;
+    padding: 0;
+  }
+}

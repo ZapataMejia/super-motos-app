@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FormNuevoIngreso from '../../components/FormNuevoIngreso';
+---
+
+<BaseLayout title="Nuevo ingreso — Super Motos de Occidente">
+  <div class="space-y-6">
+    <div>
+      <h1 class="page-title">Nuevo ingreso</h1>
+      <p class="page-subtitle">
+        Registra el trabajo de esta visita. Llega aquí desde <a href="/buscar" class="text-soft-sage hover:underline">Buscar placa</a> al dar ingreso a una moto.
+      </p>
+    </div>
+    <FormNuevoIngreso client:load />
+  </div>
+</BaseLayout>

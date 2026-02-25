@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HistorialMoto from '../components/HistorialMoto';
+---
+
+<BaseLayout title="Historial — Super Motos de Occidente">
+  <div class="space-y-6">
+    <div>
+      <h1 class="page-title">Historial de la moto</h1>
+      <p class="page-subtitle">Todos los ingresos y trabajos de esta moto.</p>
+    </div>
+    <HistorialMoto client:load />
+  </div>
+</BaseLayout>

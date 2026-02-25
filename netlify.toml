@@ -1,0 +1,7 @@
+# Build para Netlify (sitio estático Astro)
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Redirección opcional: SPA-style para rutas que Astro ya genera como HTML
+# (No necesario si todas las rutas son estáticas, que es el caso aquí.)

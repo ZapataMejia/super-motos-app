@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DetalleIngreso from '../components/DetalleIngreso';
+---
+
+<BaseLayout title="Detalle del ingreso — Super Motos de Occidente">
+  <div class="space-y-6">
+    <div>
+      <h1 class="page-title">Repuestos del ingreso</h1>
+      <p class="page-subtitle">
+        Añade o quita repuestos de esta orden. El stock se actualiza automáticamente.
+      </p>
+    </div>
+    <DetalleIngreso client:load />
+  </div>
+</BaseLayout>

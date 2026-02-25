@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Dashboard from '../components/Dashboard';
+---
+
+<BaseLayout title="Dashboard — Super Motos de Occidente">
+  <div class="space-y-6">
+    <div>
+      <h1 class="page-title">Dashboard</h1>
+      <p class="page-subtitle">Resumen de ingresos, motos en taller y actividad reciente.</p>
+    </div>
+    <Dashboard client:load />
+  </div>
+</BaseLayout>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InventarioRepuestos from '../components/InventarioRepuestos';
+---
+
+<BaseLayout title="Inventario — Super Motos de Occidente">
+  <div class="space-y-6">
+    <div>
+      <h1 class="page-title">Inventario de repuestos</h1>
+      <p class="page-subtitle">
+        Busca por código de barras o nombre. Al vender o usar un repuesto en una orden, el stock se descontará automáticamente (en la siguiente fase).
+      </p>
+    </div>
+    <InventarioRepuestos client:load />
+  </div>
+</BaseLayout>

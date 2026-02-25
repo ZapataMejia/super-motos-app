@@ -1,0 +1,40 @@
+---
+const { title = 'Entrar — Super Motos de Occidente' } = Astro.props;
+import logo from '../img/Logo.jpeg';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Iniciar sesión — Super Motos de Occidente" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <title>{title}</title>
+  </head>
+  <body class="flex flex-col min-h-screen bg-soft-sand/30">
+    <main class="flex-1 flex flex-col items-center justify-center px-4 py-12">
+      <div class="w-full max-w-sm text-center mb-8">
+        <a href="/" class="inline-flex items-center justify-center gap-3 text-soft-ink hover:opacity-90 transition-opacity">
+          <img src={logo.src} alt="Super Motos de Occidente" class="h-14 w-14 rounded-full object-cover ring-2 ring-soft-stone shadow-md" width="56" height="56" />
+          <span class="text-xl font-bold tracking-tight">Super Motos de Occidente</span>
+        </a>
+      </div>
+      <div class="card rounded-card p-6 sm:p-8 w-full max-w-sm shadow-lg">
+        <h1 class="text-lg font-semibold text-soft-ink mb-1">Iniciar sesión</h1>
+        <p class="text-sm text-soft-slate mb-6">Introduce tu correo y contraseña para entrar al sistema.</p>
+        <slot />
+      </div>
+    </main>
+    <footer class="py-4 text-center text-sm text-soft-slate">
+      Gestión de taller — Solo usuarios autorizados
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  @import '../styles/global.css';
+</style>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FormDarSalida from '../../components/FormDarSalida';
+---
+
+<BaseLayout title="Dar salida — Super Motos de Occidente">
+  <div class="space-y-6">
+    <div>
+      <h1 class="page-title">Dar salida a la moto</h1>
+      <p class="page-subtitle">
+        Registra el costo real del trabajo y marca el ingreso como entregado para comparar con lo estimado.
+      </p>
+    </div>
+    <FormDarSalida client:load />
+  </div>
+</BaseLayout>

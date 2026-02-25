@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Inicio — Super Motos de Occidente">
+  <div class="space-y-10 sm:space-y-12">
+    <section class="text-center sm:text-left">
+      <h1 class="page-title">Bienvenido al taller</h1>
+      <p class="page-subtitle max-w-xl">
+        Gestiona ingresos, inventario de repuestos y seguimiento de motos: busca por placa, cédula o chasis, registra trabajos y revisa el historial.
+      </p>
+    </section>
+
+    <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6">
+      <a href="/buscar" class="card-hover block p-6 sm:p-7 group border-l-4 border-l-soft-sage">
+        <div class="flex items-start gap-4">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-soft-sage/10 text-soft-sage group-hover:bg-soft-sage/15 transition-colors" aria-hidden="true">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+          </span>
+          <div>
+            <h2 class="font-semibold text-soft-ink text-lg mb-1">Buscar por placa</h2>
+            <p class="text-sm text-soft-slate leading-relaxed">Ingresa placa, cédula o chasis para dar ingreso o registrar una moto nueva.</p>
+          </div>
+        </div>
+      </a>
+      <a href="/inventario" class="card-hover block p-6 sm:p-7 group border-l-4 border-l-soft-sage">
+        <div class="flex items-start gap-4">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-soft-sage/10 text-soft-sage group-hover:bg-soft-sage/15 transition-colors" aria-hidden="true">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" /></svg>
+          </span>
+          <div>
+            <h2 class="font-semibold text-soft-ink text-lg mb-1">Inventario</h2>
+            <p class="text-sm text-soft-slate leading-relaxed">Repuestos, código de barras, stock y precios.</p>
+          </div>
+        </div>
+      </a>
+      <a href="/dashboard" class="card-hover block p-6 sm:p-7 group border-l-4 border-l-soft-sage">
+        <div class="flex items-start gap-4">
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-soft-sage/10 text-soft-sage group-hover:bg-soft-sage/15 transition-colors" aria-hidden="true">
+            <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
+          </span>
+          <div>
+            <h2 class="font-semibold text-soft-ink text-lg mb-1">Dashboard</h2>
+            <p class="text-sm text-soft-slate leading-relaxed">Resumen de ingresos, motos en taller y actividad reciente.</p>
+          </div>
+        </div>
+      </a>
+    </section>
+  </div>
+</BaseLayout>

@@ -18,6 +18,10 @@ CREATE TABLE IF NOT EXISTS motos (
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
+-- Si la tabla motos ya existía sin estas columnas, añadirlas
+ALTER TABLE motos ADD COLUMN IF NOT EXISTS propietario_cedula text;
+ALTER TABLE motos ADD COLUMN IF NOT EXISTS numero_chasis text;
+
 CREATE INDEX IF NOT EXISTS idx_motos_placa ON motos (placa);
 CREATE INDEX IF NOT EXISTS idx_motos_propietario_cedula ON motos (propietario_cedula);
 CREATE INDEX IF NOT EXISTS idx_motos_numero_chasis ON motos (numero_chasis);

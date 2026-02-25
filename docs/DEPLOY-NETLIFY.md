@@ -1,40 +1,96 @@
-# Desplegar en Netlify
+# Despliegue en Netlify y base de datos
 
-Sí, el proyecto se puede subir a Netlify y todo queda funcionando. Es un sitio estático (Astro `output: 'static'`).
+Guía para publicar la app en Netlify y que la base de datos (Supabase) funcione en producción.
 
-## 1. Subir el proyecto a Netlify
+---
 
-- **Opción A – Desde Git:** Conecta el repositorio (GitHub, GitLab, Bitbucket) en [netlify.com](https://netlify.com) → **Add new site** → **Import an existing project**. Netlify detecta Astro y usará `npm run build` y carpeta `dist` (o el `netlify.toml` del proyecto).
-- **Opción B – Arrastrar carpeta:** Ejecuta `npm run build` en tu máquina y en Netlify → **Sites** → **Add new site** → **Deploy manually**; arrastra la carpeta **`dist`**.
+## 1. Carpeta que publica Netlify: `dist`
 
-## 2. Variables de entorno en Netlify
+Netlify no publica una carpeta que tú crees a mano. La carpeta que se sube es **`dist`**, generada al ejecutar:
 
-En el sitio → **Site configuration** → **Environment variables** añade:
+```bash
+npm run build
+```
 
-| Variable | Valor |
-|----------|--------|
-| `PUBLIC_SUPABASE_URL` | La URL de tu proyecto Supabase (ej. `https://xxxx.supabase.co`) |
-| `PUBLIC_SUPABASE_ANON_KEY` | La clave anónima (anon key) del proyecto en Supabase |
+El archivo **`netlify.toml`** en la raíz ya está configurado:
 
-Sin estas variables, la app en Netlify no podrá conectar con la base de datos ni con el login.
+- **Build command:** `npm run build`
+- **Publish directory:** `dist`
 
-Después de guardar, haz un **Trigger deploy** (redeploy) para que el build use las nuevas variables.
+Si conectas el repo a Netlify, Netlify ejecutará el build y publicará `dist` automáticamente.
 
-## 3. Configurar Supabase para el dominio de Netlify
+---
 
-Para que el **login** funcione en la URL de Netlify:
+## 2. Cómo desplegar
 
-1. En Supabase → **Authentication** → **URL Configuration**.
-2. **Site URL:** pon la URL de tu sitio en Netlify (ej. `https://tu-sitio.netlify.app`).
-3. En **Redirect URLs** añade también `https://tu-sitio.netlify.app/**` (o la URL exacta que te dé Netlify).
+### Opción A: Conectar el repositorio (recomendado)
 
-Así Supabase acepta las peticiones de login desde tu dominio en Netlify.
+1. En [app.netlify.com](https://app.netlify.com) → **Add new site** → **Import an existing project**.
+2. Conecta GitHub/GitLab/Bitbucket y elige el repo **super-motos-app**.
+3. Netlify detectará `netlify.toml` y usará:
+   - Build command: `npm run build`
+   - Publish directory: `dist`
+4. Configura las variables de entorno (paso 3) y haz **Deploy**.
 
-## 4. Resumen
+En cada push a la rama que elijas, Netlify volverá a hacer build y a publicar.
 
-- **Build:** `npm run build`
-- **Carpeta publicada:** `dist`
-- **Variables obligatorias:** `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY`
-- **Supabase:** Site URL y Redirect URLs con la URL de Netlify
+### Opción B: Deploy manual (drag and drop)
 
-Con esto, la app en Netlify queda bien: login, datos en Supabase, inventario, PDFs, etc.
+1. En la raíz del proyecto ejecuta: `npm run build`.
+2. Se genera/actualiza la carpeta **`dist`**.
+3. En Netlify → tu sitio → **Deploys** → **Drag and drop your site output folder**.
+4. Arrastra la carpeta **`dist`** (o su contenido, según lo que indique Netlify).
+5. Configura las variables de entorno (paso 3) para que la base de datos funcione.
+
+---
+
+## 3. Variables de entorno para la base de datos
+
+Para que la app en Netlify use Supabase, no hace falta “mover” archivos. Hay que **configurar las mismas variables que en local** en el panel de Netlify.
+
+### Qué configurar en Netlify
+
+1. En Netlify: **Site configuration** (o **Site settings**) → **Environment variables**.
+2. Añade estas dos variables (mismos nombres y valores que en tu `.env` local):
+
+| Nombre                     | Valor                                                                 |
+|----------------------------|-----------------------------------------------------------------------|
+| `PUBLIC_SUPABASE_URL`      | `https://tu-proyecto.supabase.co` (URL de tu proyecto en Supabase)   |
+| `PUBLIC_SUPABASE_ANON_KEY` | La clave **anon public** de tu proyecto (Supabase → Project Settings → API) |
+
+3. Guarda y **trigger a new deploy** (o haz un nuevo push) para que el build use estas variables.
+
+### Dónde sacar los valores
+
+- En [supabase.com](https://supabase.com) → tu proyecto → **Project Settings** → **API**:
+  - **Project URL** → `PUBLIC_SUPABASE_URL`
+  - **anon public** → `PUBLIC_SUPABASE_ANON_KEY`
+
+### En local
+
+- Copia **`.env.example`** a **`.env`** en la raíz del proyecto.
+- Rellena `PUBLIC_SUPABASE_URL` y `PUBLIC_SUPABASE_ANON_KEY` con los mismos valores.
+- El archivo `.env` no se sube a git (está en `.gitignore`).
+
+---
+
+## 4. Base de datos en Supabase (solo la primera vez)
+
+Para que la app funcione con datos reales:
+
+1. Crea un proyecto en [supabase.com](https://supabase.com) si aún no lo tienes.
+2. En el proyecto → **SQL Editor**: ejecuta el contenido del archivo **`supabase/schema.sql`** del repo. Así se crean las tablas (`motos`, `categorias_servicio`, `ingresos`) y los datos iniciales.
+3. Configura las variables en Netlify (y en `.env` local) como en el apartado anterior.
+
+Más detalle en **`docs/SUPABASE-SETUP.md`**.
+
+---
+
+## Resumen
+
+| Qué quieres hacer              | Dónde / qué hacer |
+|--------------------------------|-------------------|
+| Carpeta para subir a Netlify   | Es **`dist`**. Generarla con `npm run build`. |
+| Deploy automático              | Conectar el repo en Netlify; ya usa `netlify.toml`. |
+| Que funcione la base de datos  | En Netlify → Environment variables: `PUBLIC_SUPABASE_URL` y `PUBLIC_SUPABASE_ANON_KEY`. No hay que mover archivos de DB. |
+| Tener la DB creada             | Ejecutar **`supabase/schema.sql`** en el SQL Editor de Supabase. |

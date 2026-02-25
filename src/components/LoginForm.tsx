@@ -21,15 +21,23 @@ export default function LoginForm() {
     e.preventDefault();
     setError(null);
     setLoading(true);
-    const { error: err } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
-    setLoading(false);
-    if (err) {
-      setError(err.message === 'Invalid login credentials' ? 'Correo o contraseña incorrectos.' : err.message);
-      return;
+    try {
+      const { error: err } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+      if (err) {
+        console.error('Supabase login error:', err.code, err.message);
+        setError(err.message === 'Invalid login credentials' ? 'Correo o contraseña incorrectos.' : `${err.message} (${err.code || 'auth'})`);
+        return;
+      }
+      const params = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '');
+      const returnTo = params.get('returnTo');
+      window.location.href = returnTo && returnTo.startsWith('/') && !returnTo.startsWith('//') ? decodeURIComponent(returnTo) : '/';
+    } catch (e) {
+      console.error('Login exception:', e);
+      const msg = e instanceof Error ? e.message : 'Error inesperado al conectar. Revisa la consola.';
+      setError(msg);
+    } finally {
+      setLoading(false);
     }
-    const params = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '');
-    const returnTo = params.get('returnTo');
-    window.location.href = returnTo && returnTo.startsWith('/') && !returnTo.startsWith('//') ? decodeURIComponent(returnTo) : '/';
   };
 
   return (

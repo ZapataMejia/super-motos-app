@@ -12,8 +12,11 @@ function formatMonedaLive(value: string): string {
 }
 
 function parseMoneda(s: string): number | null {
-  const t = s.trim().replace(/,/g, '');
+  let t = s.trim().replace(/\s/g, '');
   if (t === '') return null;
+  // Quitar punto como separador de miles (ej. 25.000 o 1.234.567)
+  while (/\d\.\d{3}(?:\D|$)/.test(t)) t = t.replace(/(\d)\.(\d{3})(?=\D|$)/, '$1$2');
+  t = t.replace(',', '.');
   const n = parseFloat(t);
   return Number.isNaN(n) ? null : n;
 }

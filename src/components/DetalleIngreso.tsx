@@ -115,14 +115,15 @@ export default function DetalleIngreso() {
   };
 
   const formatDateTime = (s: string) => new Date(s).toLocaleString('es', { dateStyle: 'short', timeStyle: 'short' });
-  const formatMoneda = (n: number) => n.toLocaleString('es-ES');
+  const formatMoneda = (n: number) =>
+    Number(n).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
 
   if (loading) return <p className="text-soft-slate">Cargando…</p>;
   if (error && !ingreso) return <p className="text-soft-slate" role="alert">{error}</p>;
   if (!ingreso) return null;
 
   const repuestosDisponibles = repuestos.filter((r) => r.stock > 0);
-  const subtotalRepuestos = lineas.reduce((s, l) => s + l.cantidad * l.precio_unitario, 0);
+  const subtotalRepuestos = lineas.reduce((s, l) => s + l.cantidad * Number(l.precio_unitario), 0);
 
   return (
     <div className="space-y-6">
@@ -188,7 +189,7 @@ export default function DetalleIngreso() {
               <tr className="border-b border-soft-stone text-left">
                 <th className="py-2 pr-2 font-semibold text-soft-ink">Repuesto</th>
                 <th className="py-2 pr-2 font-semibold text-soft-ink text-right">Cant.</th>
-                <th className="py-2 pr-2 font-semibold text-soft-ink text-right">P. unit.</th>
+                <th className="py-2 pr-2 font-semibold text-soft-ink text-right">Precio unitario</th>
                 <th className="py-2 font-semibold text-soft-ink text-right">Subtotal</th>
                 <th className="w-16" />
               </tr>
@@ -198,8 +199,8 @@ export default function DetalleIngreso() {
                 <tr key={l.id} className="border-b border-soft-stone/60">
                   <td className="py-2 pr-2 text-soft-ink">{(l.repuesto ?? l.repuestos)?.nombre ?? '—'}</td>
                   <td className="py-2 pr-2 text-right">{l.cantidad}</td>
-                  <td className="py-2 pr-2 text-right">{formatMoneda(l.precio_unitario)}</td>
-                  <td className="py-2 text-right font-medium">{formatMoneda(l.cantidad * l.precio_unitario)}</td>
+                  <td className="py-2 pr-2 text-right">{formatMoneda(Number(l.precio_unitario))}</td>
+                  <td className="py-2 text-right font-medium">{formatMoneda(l.cantidad * Number(l.precio_unitario))}</td>
                   <td className="py-2">
                     <button
                       type="button"

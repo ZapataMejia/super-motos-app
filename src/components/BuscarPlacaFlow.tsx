@@ -46,7 +46,7 @@ export default function BuscarPlacaFlow() {
 
     if (SUPABASE_PLACEHOLDER) {
       await new Promise((r) => setTimeout(r, 400));
-      if (t.toUpperCase() === 'LDV25G' || t.toUpperCase() === 'DEMO' || t === '12345678' || t === 'JH2SC6540YK123456') {
+      if (t.toUpperCase() === 'LDV25G' || t.toUpperCase() === 'DEMO') {
         setMoto(motoDemo(t.toUpperCase() === 'LDV25G' || t.toUpperCase() === 'DEMO' ? t : 'LDV25G'));
         setMotosEncontradas([]);
         setEstado('found');
@@ -62,7 +62,7 @@ export default function BuscarPlacaFlow() {
     const { data, error } = await supabase
       .from('motos')
       .select('*')
-      .or(`placa.ilike."${pattern}",propietario_cedula.ilike."${pattern}",numero_chasis.ilike."${pattern}"`);
+      .ilike('placa', pattern);
 
     if (error) {
       setMensajeError(error.message || 'No se pudo conectar. Revisa la consola.');
@@ -103,7 +103,7 @@ export default function BuscarPlacaFlow() {
     setMensajeError('');
     const t = terminoBusqueda.trim();
     setTimeout(() => {
-      if (t === 'LDV25G' || t === 'DEMO' || t === '12345678' || t === 'JH2SC6540YK123456') {
+      if (t === 'LDV25G' || t === 'DEMO') {
         setMoto(motoDemo(t === 'LDV25G' || t === 'DEMO' ? t : 'LDV25G'));
         setMotosEncontradas([]);
         setEstado('found');
@@ -128,7 +128,7 @@ export default function BuscarPlacaFlow() {
           <BuscadorPlaca onBuscar={handleBuscar} />
           {SUPABASE_PLACEHOLDER && (
             <p className="text-sm text-soft-slate rounded-input bg-soft-sand/60 border border-soft-stone/80 p-3">
-              <strong className="text-soft-ink">Modo demo</strong> (sin base de datos). Prueba: <kbd className="px-1.5 py-0.5 rounded bg-white border border-soft-stone text-soft-ink font-mono text-xs">LDV25G</kbd>, <kbd className="px-1.5 py-0.5 rounded bg-white border border-soft-stone text-soft-ink font-mono text-xs">DEMO</kbd>, <kbd className="px-1.5 py-0.5 rounded bg-white border border-soft-stone text-soft-ink font-mono text-xs">12345678</kbd> (cédula) o <kbd className="px-1.5 py-0.5 rounded bg-white border border-soft-stone text-soft-ink font-mono text-xs">JH2SC6540YK123456</kbd> (chasis) para ver una moto; cualquier otro valor para registrar nueva.
+              <strong className="text-soft-ink">Modo demo</strong> (sin base de datos). Prueba: <kbd className="px-1.5 py-0.5 rounded bg-white border border-soft-stone text-soft-ink font-mono text-xs">LDV25G</kbd> o <kbd className="px-1.5 py-0.5 rounded bg-white border border-soft-stone text-soft-ink font-mono text-xs">DEMO</kbd> para ver una moto; cualquier otro valor para registrar nueva.
             </p>
           )}
         </>
@@ -169,7 +169,7 @@ export default function BuscarPlacaFlow() {
       {estado === 'not_found' && (
         <div className="space-y-4">
           <p className="text-soft-slate">
-            No hay ninguna moto con ese criterio (<strong className="text-soft-ink font-mono">{terminoBusqueda}</strong>). Regístrala para dar ingreso.
+            No hay ninguna moto con esa placa (<strong className="text-soft-ink font-mono">{terminoBusqueda}</strong>). Regístrala para dar ingreso.
           </p>
           <FormRegistrarMoto placaInicial={terminoBusqueda} onGuardado={handleGuardado} />
           <button type="button" onClick={volver} className="text-sm text-soft-sage hover:underline font-medium">

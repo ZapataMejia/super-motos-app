@@ -1,20 +1,37 @@
-# Taller de motos – App web
+# Super Motos de Occidente
 
-Aplicación para gestionar ingresos y seguimiento de motos en un taller. Un solo usuario (dueño), búsqueda por placa, historial por moto, dashboard y soporte offline.
+Aplicación web para gestionar ingresos, inventario de repuestos y seguimiento de motos en un taller mecánico. Un solo usuario (dueño del taller), búsqueda por placa, historial por moto, dashboard, facturas y órdenes de trabajo en PDF.
+
+---
 
 ## Documentación
 
-- [Requisitos](docs/REQUISITOS.md) – Qué hace la app y restricciones
-- [Stack y arquitectura](docs/STACK-Y-ARQUITECTURA.md) – Astro, Supabase, Netlify, PWA
-- [Modelo de datos](docs/MODELO-DE-DATOS.md) – Tablas, flujos y cola offline
+- **[CLAUDE.md](CLAUDE.md)** – Contexto del proyecto para asistentes de código: de qué va el taller, cliente, objetivo, stack y decisiones.
+- **[docs/INDICE.md](docs/INDICE.md)** – Índice de toda la documentación en `docs/`.
+
+### Documentos principales en `docs/`
+
+| Documento | Contenido |
+|-----------|------------|
+| [PROYECTO.md](docs/PROYECTO.md) | Objetivo, cliente, alcance y principios del producto. |
+| [REQUISITOS.md](docs/REQUISITOS.md) | Requisitos originales (usuarios, flujos, dashboard, estilo). |
+| [STACK-Y-ARQUITECTURA.md](docs/STACK-Y-ARQUITECTURA.md) | Astro, Tailwind, Supabase, Netlify. |
+| [MODELO-DE-DATOS.md](docs/MODELO-DE-DATOS.md) | Tablas y flujos de datos. |
+| [SUPABASE-SETUP.md](docs/SUPABASE-SETUP.md) | Configuración de Supabase y variables de entorno. |
+| [DEPLOY-NETLIFY.md](docs/DEPLOY-NETLIFY.md) | Despliegue en Netlify y variables para la base de datos. |
+| [MEJORAS-FUTURAS.md](docs/MEJORAS-FUTURAS.md) | Ideas de mejoras al producto. |
+
+---
 
 ## Stack
 
-- **Astro** + islas (React)
+- **Astro** + islas React
 - **Tailwind CSS**
-- **Supabase** (auth + PostgreSQL)
+- **Supabase** (Auth + PostgreSQL)
 - **Netlify** (deploy)
-- PWA + cola offline (IndexedDB)
+- **jsPDF** (facturas y órdenes de trabajo)
+
+---
 
 ## Desarrollo
 
@@ -23,14 +40,22 @@ npm install
 npm run dev
 ```
 
-## Build y deploy
+Abrir la URL que indique el servidor (p. ej. `http://localhost:4321`). Variables de entorno en `.env` (ver `.env.example` y [SUPABASE-SETUP.md](docs/SUPABASE-SETUP.md)).
+
+## Build y tests
 
 ```bash
-npm run build
+npm run build    # Genera dist/
+npm test         # Vitest + React Testing Library
+npm run test:run # Tests una sola vez
 ```
 
-Despliegue en Netlify conectando el repo (build command: `npm run build`, publish: `dist`).
+## Deploy
+
+Conectar el repositorio a Netlify. Build: `npm run build`, publicar: `dist`. Configurar en Netlify las variables `PUBLIC_SUPABASE_URL` y `PUBLIC_SUPABASE_ANON_KEY`. Ver [DEPLOY-NETLIFY.md](docs/DEPLOY-NETLIFY.md).
+
+---
 
 ## Estilo
 
-Interfaz minimalista y colores suaves; responsive (PC y móvil).
+Interfaz minimalista, colores suaves; diseño responsive (PC y móvil).

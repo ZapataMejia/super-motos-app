@@ -110,3 +110,18 @@ export interface IngresoRepuestoConRepuesto extends IngresoRepuesto {
   repuestos?: Repuesto | null;
   repuesto?: Repuesto | null;
 }
+
+/** Fila del registro de salidas de inventario (repuesto usado en una orden) */
+export interface SalidaRepuesto {
+  id: string;
+  cantidad: number;
+  precio_unitario: number;
+  created_at: string;
+  repuestos?: { nombre: string } | null;
+  ingresos?: {
+    descripcion: string | null;
+    descripcion_custom: string | null;
+    fecha_ingreso: string;
+    motos?: { placa: string; propietario_nombre: string | null } | null;
+  } | null;
+}

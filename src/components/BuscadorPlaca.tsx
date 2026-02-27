@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 export interface BuscadorPlacaProps {
-  /** Callback al buscar por placa, cédula o chasis */
+  /** Callback al buscar por placa */
   onBuscar?: (termino: string) => void;
 }
 
@@ -21,25 +21,27 @@ export default function BuscadorPlaca({ onBuscar }: BuscadorPlacaProps) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div>
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <div className="space-y-2">
         <label htmlFor="busqueda-moto" className="label-field">
-          Placa, cédula o chasis
+          Placa
         </label>
         <input
           id="busqueda-moto"
           type="text"
           value={termino}
           onChange={(e) => setTermino(e.target.value)}
-          aria-label="Buscar por placa, cédula o número de chasis"
-          placeholder="Ej: LDV25G, 12345678 o chasis"
+          aria-label="Buscar por placa"
+          placeholder="Ej: LDV25G"
           className="input-field max-w-xs"
           autoComplete="off"
         />
       </div>
-      <button type="submit" className="btn-primary">
-        Buscar
-      </button>
+      <div className="pt-1">
+        <button type="submit" className="btn-primary">
+          Buscar
+        </button>
+      </div>
     </form>
   );
 }
